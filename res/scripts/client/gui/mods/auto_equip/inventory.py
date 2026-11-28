@@ -37,8 +37,11 @@ def _wot_plus():
 # ---------------------------------------------------------------------------
 
 def has_wot_plus():
+    """True while WOT Plus is active, or a cancelled plan still has paid time left."""
     try:
-        return _wot_plus().hasSubscription()
+        cond1 = _wot_plus().hasSubscription()
+        cond2 = _wot_plus().getExpiryTime() > time.time()
+        return cond1 or cond2
     except Exception:
         LOG.exc('has_wot_plus check failed')
         return False
